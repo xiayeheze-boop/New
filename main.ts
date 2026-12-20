@@ -26,7 +26,7 @@ function processLine(start: number, end: number) {
   let n = 0;
   for (let i = start; i < end; i++) {
     let c = data[i];
-    if (c === 32) continue;
+    if (c === 32 || c === 13) continue; // spaces stripped per spec; CR tolerated for CRLF input
     if (c >= 97 && c <= 122) c -= 32;
     if (n < 64) buf[n] = c;
     n++;
