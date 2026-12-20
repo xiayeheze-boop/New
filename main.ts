@@ -19,11 +19,10 @@ function run(data: Buffer): string {
       n++;
     }
     const isLetter = (c: number) => c >= 65 && c <= 90;
-    const cc = n >= 2 && isLetter(buf[0]) && isLetter(buf[1])
-      ? String.fromCharCode(buf[0], buf[1])
-      : 'XX';
+    const lead = n >= 2 && isLetter(buf[0]) && isLetter(buf[1]);
+    const cc = lead ? String.fromCharCode(buf[0], buf[1]) : 'XX';
     let valid = false;
-    if (cc !== 'XX' && n >= 15 && n <= 34 &&
+    if (lead && n >= 15 && n <= 34 &&
         buf[2] >= 48 && buf[2] <= 57 && buf[3] >= 48 && buf[3] <= 57) {
       valid = true;
       let rem = 0;
